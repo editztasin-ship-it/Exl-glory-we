@@ -1,0 +1,34 @@
+# fly.toml app configuration file generated for exl-glory-we on 2026-12-21T07:43:13Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'exl-glory-we'
+primary_region = 'sin'
+
+[build]
+  builder = 'paketobuildpacks/builder:base'
+
+[env]
+  PORT = '8080'
+
+[http_service]
+  auto_start_machines = true
+  auto_stop_machines = true
+  force_https = true
+  internal_port = 8080
+  min_machines_running = 0
+  processes = ['app']
+
+[[vm]]
+  cpu_kind = 'shared'
+  cpus = 1
+  memory = '1gb'
+
+[[vm]]
+  cpu_kind = 'performance'
+  cpus = 16
+  memory = '128gb'
+  memory_mb = 131072
+  processes = ['app']
+  size = 'performance-16x'
